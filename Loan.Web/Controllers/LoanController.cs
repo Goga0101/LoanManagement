@@ -1,26 +1,25 @@
 ﻿using Loan.Shared.DTOs;
 using Loan.Web.Models;
+using Loan.Web.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Loan.Web.Controllers
 {
     public class LoanController : Controller
     {
-        private readonly HttpClient _http;
+        private readonly ILoanService _loanService;
 
-        public LoanController(IHttpClientFactory clientFactory)
+        public LoanController(ILoanService loanService)
         {
-            _http = clientFactory.CreateClient("LoanAPI");
+            _loanService = loanService;
         }
 
-   
         public async Task<IActionResult> Index()
         {
-            var loans = await _http.GetFromJsonAsync<List<LoanApplicationViewModel>>("api/loans");
+            var loans = await _loanService.GetAllAsync();
             return View(loans);
         }
 
-       
         [HttpGet]
         public IActionResult Create()
         {
@@ -34,55 +33,46 @@ namespace Loan.Web.Controllers
             if (!ModelState.IsValid)
                 return View(loan);
 
-            var response = await _http.PostAsJsonAsync("api/loans", loan);
+            var success = await _loanService.CreateAsync(loan);
 
-            if (response.IsSuccessStatusCode)
+            if (success)
             {
                 TempData["Success"] = "სესხის განაცხადი წარმატებით გაიგზავნა";
-                return RedirectToAction("Index");
+                return RedirectToAction(nameof(Index));
             }
 
-            var error = await response.Content.ReadAsStringAsync();
-            ModelState.AddModelError("", $"API შეცდომა: {error}");
-
+            ModelState.AddModelError("", "სესხის გაგზავნა ვერ მოხერხდა");
             return View(loan);
         }
 
-     
         public async Task<IActionResult> Details(int id)
         {
-            var loan = await _http.GetFromJsonAsync<LoanApplicationViewModel>($"api/loans/{id}");
-            if (loan == null) return NotFound();
+            var loan = await _loanService.GetByIdAsync(id);
+            if (loan == null)
+                return NotFound();
+
             return View(loan);
         }
 
-     
         [HttpPost]
         public async Task<IActionResult> Approve(int id)
         {
-            var response = await _http.PostAsync($"api/loans/{id}/approve", null);
-            return RedirectToAction("Details", new { id });
+            await _loanService.ApproveAsync(id);
+            return RedirectToAction(nameof(Details), new { id });
         }
 
-
-     
         [HttpPost]
         public async Task<IActionResult> Reject(int id)
         {
-            await _http.PostAsync($"api/loans/{id}/reject", null);
-            return RedirectToAction("Details", new { id });
+            await _loanService.RejectAsync(id);
+            return RedirectToAction(nameof(Details), new { id });
         }
 
-    
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
-            var response = await _http.DeleteAsync($"api/loans/{id}");
-            if (response.IsSuccessStatusCode)
-                return RedirectToAction("Index");
-
-            TempData["Error"] = "Failed to delete loan.";
-            return RedirectToAction("Index");
+            await _loanService.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
         }
     }
 }

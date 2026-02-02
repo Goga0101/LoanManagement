@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Loan.API.Controllers
 {
     [ApiController]
-    [Route("api/loan")]
+    [Route("api/loans")]
     public class LoansController : ControllerBase
     {
         private readonly ILoanService _loanService;

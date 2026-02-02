@@ -1,10 +1,16 @@
+using Loan.Web.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddHttpClient("LoanAPI", client =>
 {
-    client.BaseAddress = new Uri("https://localhost:7249/"); 
+    client.BaseAddress = new Uri(
+        builder.Configuration["LoanApi:BaseUrl"]
+    );
 });
 
+builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<ILoanService, LoanService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
