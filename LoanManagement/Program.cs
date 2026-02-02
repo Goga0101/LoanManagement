@@ -1,3 +1,4 @@
+using Loan.API.Infrastructure;
 using Loan.API.Services;
 using Loan.Data.Interfaces;
 using Loan.Data.Repositories;
@@ -32,9 +33,6 @@ builder.Services.AddScoped<IClientService, ClientService>();
 builder.Services.AddScoped<ILoanApplicationRepository, LoanApplicationRepository>();
 builder.Services.AddScoped<ILoanService, LoanService>();
 
-// Services
-builder.Services.AddScoped<ILoanService, LoanService>();
-
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -42,6 +40,17 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+
+//  ????? ????????????? ???? ???????
+using (var scope = app.Services.CreateScope())
+{
+    var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+    var connStr = config.GetConnectionString("DefaultConnection");
+
+    DatabaseInitializer.Initialize(connStr);
+}
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
