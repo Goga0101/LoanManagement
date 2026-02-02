@@ -1,0 +1,30 @@
+﻿@using Loan.Shared.DTOs
+@model LoanCreateViewModel
+@{
+    ViewData["Title"] = "ახალი სესხის განაცხადი";
+}
+
+<h1>ახალი სესხის განაცხადი</h1>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="ClientId">კლიენტის ID</label>
+        <input asp-for="ClientId" class="form-control" />
+        <span asp-validation-for="ClientId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Amount">სესხის თანხა</label>
+        <input asp-for="Amount" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="TermInMonths">ვადა (თვეებში)</label>
+        <input asp-for="TermInMonths" class="form-control" />
+        <span asp-validation-for="TermInMonths" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success mt-2">გაგზავნა</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

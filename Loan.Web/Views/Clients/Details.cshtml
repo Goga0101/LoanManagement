@@ -1,0 +1,15 @@
+﻿
+@{
+    ViewData["Title"] = "კლიენტის დეტალები";
+}
+
+<h1>კლიენტი #@Model.Id</h1>
+
+<div class="mb-3">
+    <strong>სახელი:</strong> @Model.FirstName<br />
+    <strong>გვარი:</strong> @Model.LastName<br />
+    <strong>პირადი ნომერი:</strong> @Model.PersonalNumber<br />
+    <strong>ხელფასი:</strong> @Model.MonthlyIncome.ToString("C")
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">უკან სიისკენ</a>

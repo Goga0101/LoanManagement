@@ -1,0 +1,36 @@
+﻿@using Loan.Shared.DTOs
+@model ClientCreateViewModel
+
+@{
+    ViewData["Title"] = "ახალი კლიენტი";
+}
+
+<h1>ახალი კლიენტი</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" />
+        <span asp-validation-for="FirstName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label"></label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PersonalNumber" class="form-label"></label>
+        <input asp-for="PersonalNumber" class="form-control" />
+        <span asp-validation-for="PersonalNumber" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="MonthlyIncome" class="form-label"></label>
+        <input asp-for="MonthlyIncome" class="form-control" />
+        <span asp-validation-for="MonthlyIncome" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">დამატება</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

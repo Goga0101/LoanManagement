@@ -1,0 +1,61 @@
+﻿@using Loan.Shared.Enums
+@model LoanApplicationViewModel
+
+@{
+    ViewData["Title"] = "სესხის დეტალები";
+}
+
+<h1>სესხის #@Model.Id დეტალები</h1>
+
+<div class="mb-3">
+    <strong>კლიენტი:</strong> @Model.Client.FirstName @Model.Client.LastName<br />
+    <strong>პირადი ნომერი:</strong> @Model.Client.PersonalNumber<br />
+    <strong>ხელფასი:</strong> @Model.Client.MonthlyIncome.ToString("C")<br />
+    <strong>თანხა:</strong> @Model.Amount.ToString("C")<br />
+    <strong>ვადა:</strong> @Model.TermInMonths თვე<br />
+    <strong>სტატუსი:</strong> @Model.Status<br />
+    <strong>შექმნის თარიღი:</strong> @Model.CreatedAt.ToString("yyyy-MM-dd")
+</div>
+
+@if (Model.Status == LoanStatus.Pending)
+{
+    <form asp-action="Approve" method="post" class="d-inline">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button class="btn btn-success">დამტკიცება</button>
+    </form>
+
+    <form asp-action="Reject" method="post" class="d-inline ms-2">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button class="btn btn-danger">უარყოფა</button>
+    </form>
+}
+
+<h2>გადახდის გრაფიკი</h2>
+
+@if (Model.Repayments != null && Model.Repayments.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>თვე</th>
+                <th>თარიღი</th>
+                <th>გადახდის თანხა</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Repayments.Count(); i++)
+            {
+                var repayment = Model.Repayments.ElementAt(i);
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@repayment.DueDate.ToString("yyyy-MM-dd")</td>
+                    <td>@repayment.AmountToPay.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>გრაფიკი ჯერ არ გენერირებულა.</p>
+}

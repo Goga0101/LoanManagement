@@ -1,0 +1,40 @@
+﻿
+@{
+    ViewData["Title"] = "კლიენტების სია";
+}
+
+<h1>კლიენტების სია</h1>
+
+<a asp-action="Create" class="btn btn-primary mb-3">ახალი კლიენტის დამატება</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>სახელი</th>
+            <th>გვარი</th>
+            <th>პირადი ნომერი</th>
+            <th>ხელფასი</th>
+            <th>მოქმედება</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model)
+        {
+            <tr>
+                <td>@client.Id</td>
+                <td>@client.FirstName</td>
+                <td>@client.LastName</td>
+                <td>@client.PersonalNumber</td>
+                <td>@client.MonthlyIncome.ToString("C")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@client.Id" class="btn btn-info btn-sm">დეტალები</a>
+                    <form asp-action="Delete" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@client.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">წაშლა</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

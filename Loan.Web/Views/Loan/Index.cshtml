@@ -1,0 +1,37 @@
+﻿@using Loan.Shared.DTOs
+@model List<LoanApplicationViewModel>
+@{
+    ViewData["Title"] = "ყველა სესხის განაცხადი";
+}
+
+<h1>ყველა სესხის განაცხადი</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>კლიენტი</th>
+            <th>თანხა</th>
+            <th>ვადა</th>
+            <th>სტატუსი</th>
+            <th>შექმნის თარიღი</th>
+            <th>მოქმედება</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var loan in Model)
+        {
+            <tr>
+                <td>@loan.Id</td>
+                <td>@loan.Client.FirstName @loan.Client.LastName</td>
+                <td>@loan.Amount.ToString("C")</td>
+                <td>@loan.TermInMonths</td>
+                <td>@loan.Status</td>
+                <td>@loan.CreatedAt.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@loan.Id" class="btn btn-sm btn-primary">დეტალურად</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

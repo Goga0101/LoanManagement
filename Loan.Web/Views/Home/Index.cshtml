@@ -1,0 +1,28 @@
+﻿<h1 class="mb-4">მართვის პანელი</h1>
+
+<div class="row g-3">
+
+    <!-- განაცხადის ფორმა -->
+    <div class="col-md-3">
+        <a asp-controller="Loan" asp-action="Create"
+           class="btn btn-success w-100 p-4">
+            📝 სესხის განაცხადის შევსება
+        </a>
+    </div>
+
+    <!-- ადმინ პანელი -->
+    <div class="col-md-3">
+        <a asp-controller="Loan" asp-action="Index"
+           class="btn btn-primary w-100 p-4">
+            📋 განაცხადების სია (ადმინი)
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-controller="Clients" asp-action="Index"
+           class="btn btn-primary w-100 p-4">
+            📋 მომხმარებელთა სია
+        </a>
+    </div>
+
+</div>
